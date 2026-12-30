@@ -29,6 +29,22 @@ function setup(store) {
 		store.remove('foo')
 	})
 
+	test('decompress uncompressed non-string JSON data', function () {
+		var cases = [
+			['num', 123],
+			['bool', true],
+			['obj', { a: 1 }],
+			['arr', [1, 2]],
+		]
+		for (var i = 0; i < cases.length; i++) {
+			var key = cases[i][0]
+			var val = cases[i][1]
+			store.raw.set(key, val)
+			assert(deepEqual(store.get(key), val), 'value should fall back without throwing for ' + key)
+			store.remove(key)
+		}
+	})
+
 	test('decompress non-existing data', function () {
 		assert(store.get('bar') == undefined, 'value should be undefined')
 		store.remove('bar')
