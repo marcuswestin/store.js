@@ -10,7 +10,7 @@ function compressionPlugin() {
 
 	function get(super_fn, key) {
 		var val = super_fn(key)
-		if (!val) { return val }
+		if (!val || typeof val !== 'string') { return val }
 		var decompressed = LZString.decompress(val)
 		// fallback to existing values that are not compressed
 		return (decompressed == null) ? val : this._deserialize(decompressed)
